@@ -25,7 +25,7 @@ To install the packages along with all its dependencies:
 
 ```r
 install.packages("BiocManager")
-BiocManager::install("RforMassSpectrometry/xcmsStash")
+BiocManager::install("xcmsStash")
 ```
 
 ---
