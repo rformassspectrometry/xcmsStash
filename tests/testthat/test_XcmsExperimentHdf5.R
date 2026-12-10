@@ -58,8 +58,9 @@ test_that("txt format for XcmsExperimentHdf5 works", {
     expect_no_error(saveMsObject(a, PlainTextParam(d), consolidate = TRUE))
     expect_true(all(c("KO", "WT") %in% dir(d)))
     res <- readMsObject(XcmsExperimentHdf5(), PlainTextParam(d))
-    expect_equal(dirname(res@hdf5_file), d)
-    expect_equal(dataStorageBasePath(spectra(res)), normalizePath(d))
+    expect_equal(normalizePath(dirname(res@hdf5_file)), normalizePath(d))
+    expect_equal(normalizePath(dataStorageBasePath(spectra(res))),
+                 normalizePath(d))
     expect_equal(spectra(res)$rtime, spectra(a)$rtime)
     expect_equal(chromPeaks(res), chromPeaks(a))
     unlink(d, recursive = TRUE)

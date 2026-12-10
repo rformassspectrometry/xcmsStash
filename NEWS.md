@@ -1,5 +1,10 @@
 # *MsExperimentStash* 0.97
 
+## Changes in version 0.97.3
+
+- Update DESCRIPTION to use Bioconductor packages.
+- Fix path in Windows test.
+
 ## Changes in version 0.97.2
 
 - Add read/write support for `XcmsExperimentHdf5` objects from/to alabaster- and
