@@ -1,6 +1,6 @@
 # xcmsStash
 
-*A safe way to store your *xcms* result objects in interoperable formats.*
+A safe way to store your *xcms* result objects in interoperable formats.
 
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![Test-R-universe](https://github.com/RforMassSpectrometry/xcmsStash/workflows/Test-R-universe/badge.svg)](https://github.com/RforMassSpectrometry/xcmsStash/actions?query=workflow%3ATest-R-universe)
