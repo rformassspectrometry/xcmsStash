@@ -131,3 +131,32 @@ test_that("saveMsObject,readMsObject,XcmsExperiment,PlainTextParam work", {
     expect_equal(mz(spectra(res)), mz(spectra(xmseg_filt)))
     unlink(d, recursive = TRUE)
 })
+
+test_that("saveMsObject,XcmsExperiment,MzTabMParam work", {
+    d <- file.path(tempdir(), "xmse_mztab_stash")
+    id = "xcms_export"
+    sampleCols. = sampleCols(sample = "sample_name", cell_type = "sample_type")
+    msRunCols. = msRunCols(location = "spectraOrigin")
+    assayCols. = assayCols(assay = "spectraOrigin")
+    smfCols. = smfCols(exp_mass_to_charge = "mzmed",
+                        retention_time_in_seconds = "rtmed")
+
+    expect_no_error(saveMsObject(xmseg_filt, MzTabMParam(d), id = id,
+                            sampleCols. = sampleCols., msRunCols. = msRunCols.,
+                            assayCols. = assayCols.))
+    expect_true("mztabm_stash.mztab" %in% dir(d))
+
+    ## No features, only MTD
+    ref <- dropFeatureDefinitions(xmseg_filt)
+    expect_no_error(saveMsObject(ref, MzTabMParam(d), id = id,
+                            sampleCols. = sampleCols., msRunCols. = msRunCols.,
+                            assayCols. = assayCols.))
+
+    ## TODO: Passing of consolidate = TRUE
+    # expect_no_error(saveMsObject(xmseg_filt, MzTabMParam(d),
+    #                              consolidate = TRUE))
+    # expect_true(all(c("KO", "WT") %in% dir(d)))
+    # res <- readMsObject(XcmsExperiment(), MzTabMParam(d))
+    # expect_equal(mz(spectra(res)), mz(spectra(xmseg_filt)))
+    # unlink(d, recursive = TRUE)
+})

@@ -56,6 +56,9 @@ stash formats:
 - Text file-based format: storage of the MS data and preprocessing results in
   plain text files. This stash format can be selected and configured by passing
   a `PlainTextParam` to the `saveMsObject()` and `readMsObject()` function.
+- mzTab-M file format: storage the data in the HUPO-PSI standard file format
+  `mzTab`. This stash format can be selected and configured by passing a
+  `MzTabMParam` to the `saveMsObject()` function.
 
 See also the vignette from the `r Biocpkg("MsStash")` package for details on the
 formats and the documentation and vignettes of the related
@@ -215,9 +218,9 @@ sps
 
 Next to the alabaster-based stash format *xcmsStash* implements also a *plain
 text file*-based format (`PlainTextParam`), that stores all data as (human
-readable) tabulator delimited text files. Additional formats, such as the
-possibility to save *xcms* results in mzTab-M format (through the
-`r Biocpkg("RmzTabM")` package) will be added in future.
+readable) tabulator delimited text files, and mzTab-M format (`MzTabMParam`),
+that stores all data as mzTab-M file format. Additional formats will be added
+in future.
 
 # Session information
 

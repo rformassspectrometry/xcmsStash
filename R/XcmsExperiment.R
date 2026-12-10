@@ -112,6 +112,22 @@
 #' - *xcms_experiment_process_history.json* file: the object's
 #'   `processHistory()` serialized in JSON format.
 #'
+#' @section mzTab-M file format, `MzTabMParam`:
+#'
+#' `saveMsObject()` with `MzTabMParam` allows to save *xcms* result objects
+#' from a mzTab-M file-based stash. The file grouped by preprocessing result
+#' are:
+#'
+#' For `XcmsExperiment` objects:
+#'
+#' - The object is converted to `MzTabM` object and saved as
+#'   *mztabm_stash.mztab*.
+#'
+#' For `XcmsExperimentHdf5` objects:
+#'
+#' - The object is converted to `MzTabM` object and saved as
+#'   *mztabm_stash.mztab*.
+#'
 #' @note
 #'
 #' Overwriting an existing *XcmsExperimentStash* is not allowed.
@@ -127,7 +143,9 @@
 #'
 #' @param ... For `saveMsObject()`: optional arguments passed down to the
 #'     `saveMsObject()` function to stash the `Spectra` object (if present),
-#'     such as `consolidate`. For `readMsObject()`: optional arguments for the
+#'     such as `consolidate`.
+#'     For `saveMsObject()` of `MzTabMParam`: optional For `readMsObject()`:
+#'     optional arguments for the MzTabM builder (see [XcmsExperiment-mzTab-M])
 #'     `readMsObject()` call to restore the `Spectra` object (such as
 #'     `spectraPath`). See [SpectraStash::SpectraStash] for more information.
 #'
@@ -273,3 +291,21 @@ setMethod("readMsObject", signature(object = "XcmsExperiment",
           function(object, param, ...) {
               readAlabasterXcmsExperiment(param@path, ...)
           })
+
+################################################################################
+##    MzTabMParam
+################################################################################
+
+#' @rdname XcmsExperimentStash
+#'
+#' @importFrom RmzTabM writeMzTabM
+setMethod("saveMsObject", signature(object = "XcmsExperiment",
+                                    param = "MzTabMParam"),
+          function(object, param, ...) {
+              fl <- file.path(param@path, "mztabm_stash.mztab")
+              ## Generate MzTabM object
+              mzt <- MzTabM(object, ...)
+              writeMzTabM(mzt, fl, validate = FALSE)
+          })
+
+
