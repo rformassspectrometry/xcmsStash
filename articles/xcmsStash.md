@@ -7,24 +7,27 @@ format using the base R [`save()`](https://rdrr.io/r/base/save.html)
 function and re-imported using the
 [`load()`](https://rdrr.io/r/base/load.html) function. This binary file
 format can however not be used easily in other programming languages.
-The *[MsStash](https://bioconductor.org/packages/3.23/MsStash)* package
+The *[MsStash](https://bioconductor.org/packages/3.24/MsStash)* package
 defines a basic framework to store and import mass spectrometry (MS)
 data objects in various storage formats aiming to simplify and
 facilitate data exchange between software. The *xcmsStash* package
 implements portable data storage formats (stashes) for result objects
 from Bioconductor’s
-*[xcms](https://bioconductor.org/packages/3.23/xcms)* package. Supported
+*[xcms](https://bioconductor.org/packages/3.24/xcms)* package. Supported
 stash formats are, next to storage in simple plain text files, also
 Bioconductor’s *alabaster* format defined in the
-*[alabaster.base](https://bioconductor.org/packages/3.23/alabaster.base)*
+*[alabaster.base](https://bioconductor.org/packages/3.24/alabaster.base)*
 and related packages.
 
 ## Installation
 
 The package can be installed with the *BiocManager* package. To install
 *BiocManager* use `install.packages("BiocManager")` and, after that,
-`BiocManager::install("xcmsStash")` to install this package along with
-all required dependencies.
+install this package along with all required dependencies using:
+
+\
+`#' Install xcmsStash along with all required dependencies`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"xcmsStash"``)`
 
 ## A stash for *xcms* result objects
 
@@ -33,11 +36,12 @@ all required dependencies.
 and
 [`readMsObject()`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)
 functions into (or from) MS data stashes. At present, `XcmsExperiment`
-objects can be saved in the following stash formats:
+and `XcmsExperimentHdf5` objects can be saved in the following stash
+formats:
 
 - *Alabaster*-based format: storage of MS data and *xcms* results using
   Bioconductor’s
-  *[alabaster.base](https://bioconductor.org/packages/3.23/alabaster.base)*
+  *[alabaster.base](https://bioconductor.org/packages/3.24/alabaster.base)*
   framework saving files in HDF5 and JSON format. This stash format can
   be selected and configured by passing an `AlabasterParam` to the
   [`saveMsObject()`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)
@@ -57,23 +61,25 @@ objects can be saved in the following stash formats:
   function.
 
 See also the vignette from the
-*[MsStash](https://bioconductor.org/packages/3.23/MsStash)* package for
+*[MsStash](https://bioconductor.org/packages/3.24/MsStash)* package for
 details on the formats and the documentation and vignettes of the
 related
-*[SpectraStash](https://bioconductor.org/packages/3.23/SpectraStash)*
+*[SpectraStash](https://bioconductor.org/packages/3.24/SpectraStash)*
 and
-*[MsExperimentStash](https://bioconductor.org/packages/3.23/MsExperimentStash)*
+*[MsExperimentStash](https://bioconductor.org/packages/3.24/MsExperimentStash)*
 packages for information on storage of the result object’s MS data.
 
 Below we load an example `XcmsExperiment` result object provided by the
 *xcms* package.
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`xcms`](https://github.com/sneumann/xcms)`)`
-
-    ## Warning: replacing previous import 'MsCoreUtils::group' by
-    ## 'BiocGenerics::group' when loading 'xcms'
-
-[`library`](https://rdrr.io/r/base/library.html)`(`[`MsExperiment`](https://github.com/RforMassSpectrometry/MsExperiment)`)`` `[`library`](https://rdrr.io/r/base/library.html)`(`[`xcmsStash`](https://github.com/RforMassSpectrometry/xcmsStash)`)`` `` ``xmse`` ``<-`` `[`loadXcmsData`](https://rdrr.io/pkg/xcms/man/loadXcmsData.html)`(``"xmse"``)`` ``xmse`
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`xcms`](https://github.com/sneumann/xcms)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`MsExperiment`](https://github.com/RforMassSpectrometry/MsExperiment)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`xcmsStash`](https://github.com/RforMassSpectrometry/xcmsStash)`)`\
+\
+`#' Load the xcms result object.`\
+`xmse`` ``<-`` `[`loadXcmsData`](https://rdrr.io/pkg/xcms/man/loadXcmsData.html)`(``"xmse"``)`\
+`xmse`
 
     ## Object of class XcmsExperiment 
     ##  Spectra: MS1 (8688) 
@@ -95,7 +101,15 @@ configure the *alabaster*-based stash format. The location of the stash
 can be set with the `path` argument of this parameter object. For the
 present example we save the stash to a temporary folder.
 
-`#' Define the location of the stash`` ``d`` ``<-`` `[`file.path`](https://rdrr.io/r/base/file.path.html)`(`[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``, ``"xmse_stash"``)`` `` ``#' Configure the format and location`` ``ap`` ``<-`` `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)`` `` ``` #' Save the `XcmsExperiment` object to the stash ``` `[`saveMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(``xmse``, ``ap``)`
+\
+`#' Define the location of the stash`\
+`d`` ``<-`` `[`file.path`](https://rdrr.io/r/base/file.path.html)`(`[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``, ``"xmse_stash"``)`\
+\
+`#' Configure the format and location`\
+`ap`` ``<-`` `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)`\
+\
+`` #' Save the `XcmsExperiment` object to the stash ``\
+[`saveMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(``xmse``, ``ap``)`
 
 [`saveMsObject()`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)
 was storing, next to the results present in the `XcmsExperiment` object
@@ -103,9 +117,11 @@ also all other experiment-related information from the MS data
 containers `MsExperiment` and `Spectra`, that the object contains. The
 content of the thus created stash folder is:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`fs`](https://fs.r-lib.org)`)`` `[`dir_tree`](https://fs.r-lib.org/reference/dir_tree.html)`(``d``)`
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`fs`](https://fs.r-lib.org)`)`\
+[`dir_tree`](https://fs.r-lib.org/reference/dir_tree.html)`(``d``)`
 
-    ## /tmp/RtmpTIRc4k/file1f96639fc444/xmse_stash
+    ## /tmp/RtmpTHyPP1/file6e722868505/xmse_stash
     ## ├── OBJECT
     ## ├── _environment.json
     ## ├── chrom_peak_data
@@ -187,7 +203,7 @@ serialized in JSON format). All other folders contain the remaining MS
 experiment-relevant information in their respective *sub-stashes*. The
 *spectra* folder contains for example the experiment’s MS data as a
 *SpectraStash* (defined in the
-*[SpectraStash](https://bioconductor.org/packages/3.23/SpectraStash)*
+*[SpectraStash](https://bioconductor.org/packages/3.24/SpectraStash)*
 package).
 
 An `XcmsExperiment` can be restored from an *xcmsStash* with the
@@ -204,7 +220,10 @@ first parameter to
 [`XcmsExperiment()`](https://rdrr.io/pkg/xcms/man/XcmsExperiment.html)
 object).
 
-`#' Restore the result object`` ``res`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`XcmsExperiment`](https://rdrr.io/pkg/xcms/man/XcmsExperiment.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)``)`` ``res`
+\
+`#' Restore the result object`\
+`res`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`XcmsExperiment`](https://rdrr.io/pkg/xcms/man/XcmsExperiment.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)``)`\
+`res`
 
     ## Object of class XcmsExperiment 
     ##  Spectra: MS1 (8688) 
@@ -223,7 +242,10 @@ instead of the full object. We can for example read only the MS
 experiment information from the stash, omitting the *xcms* preprocessing
 results.
 
-`#' Load the MS experiment data from the stash`` ``mse`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`MsExperiment`](https://rdrr.io/pkg/MsExperiment/man/MsExperiment.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)``)`` ``mse`
+\
+`#' Load the MS experiment data from the stash`\
+`mse`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`MsExperiment`](https://rdrr.io/pkg/MsExperiment/man/MsExperiment.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d``)``)`\
+`mse`
 
     ## Object of class MsExperiment 
     ##  Spectra: MS1 (8688) 
@@ -234,7 +256,11 @@ results.
 Or even just the `Spectra` object representing the MS data of the
 experiment from the *spectra* sub-folder of the stash directory:
 
-`#' Load the Spectra object from the stash`` `[`library`](https://rdrr.io/r/base/library.html)`(`[`Spectra`](https://github.com/RforMassSpectrometry/Spectra)`)`` ``sps`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(`[`file.path`](https://rdrr.io/r/base/file.path.html)`(``d``, ``"spectra"``)``)``)`` ``sps`
+\
+`#' Load the Spectra object from the stash`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`Spectra`](https://github.com/RforMassSpectrometry/Spectra)`)`\
+`sps`` ``<-`` `[`readMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(`[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``)``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(`[`file.path`](https://rdrr.io/r/base/file.path.html)`(``d``, ``"spectra"``)``)``)`\
+`sps`
 
     ## MSn data (Spectra) with 8688 spectra in a MsBackendMzR backend:
     ##        msLevel     rtime scanIndex
@@ -271,7 +297,9 @@ original MS data files. We can use the
 function to get the location of these original MS data files for this
 `Spectra` object.
 
-`#' Get the location of the original MS data files`` `[`dataStorageBasePath`](https://rdrr.io/pkg/Spectra/man/MsBackend.html)`(``sps``)`
+\
+`#' Get the location of the original MS data files`\
+[`dataStorageBasePath`](https://rdrr.io/pkg/Spectra/man/MsBackend.html)`(``sps``)`
 
     ## [1] "/__w/_temp/Library/faahKO/cdf"
 
@@ -283,7 +311,7 @@ the `spectraPath` parameter of the
 [`readMsObject()`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)
 function to allow restoring the object from the stash (see documentation
 and vignette of the
-*[SpectraStash](https://bioconductor.org/packages/3.23/SpectraStash)*
+*[SpectraStash](https://bioconductor.org/packages/3.24/SpectraStash)*
 package for more information).
 
 Alternatively, it is possible to store also the MS data files **into**
@@ -291,15 +319,20 @@ the stash folder by passing `consolidate = TRUE` to the
 [`saveMsObject()`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)
 call:
 
-`#' Store the result object consolidating the full data into the stash`` ``d2`` ``<-`` `[`file.path`](https://rdrr.io/r/base/file.path.html)`(`[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)``, ``"consolidated_xcms_stash"``)`` `[`saveMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(``xmse``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d2``)``, consolidate ``=`` ``TRUE``)`
+\
+`#' Store the result object consolidating the full data into the stash`\
+`d2`` ``<-`` `[`file.path`](https://rdrr.io/r/base/file.path.html)`(`[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)``, ``"consolidated_xcms_stash"``)`\
+[`saveMsObject`](https://rdrr.io/pkg/MsStash/man/saveMsObject.html)`(``xmse``, `[`AlabasterParam`](https://rdrr.io/pkg/MsStash/man/AlabasterParam.html)`(``d2``)``, consolidate ``=`` ``TRUE``)`
 
 Now the stash directory contains also the original MS data files, in
 that particular example stored within sub-folders *KO* and *WT* within
 the *spectra* sub-folder:
 
-`#' List the directory content of the consolidated *xcmsStash*`` `[`dir_tree`](https://fs.r-lib.org/reference/dir_tree.html)`(``d2``)`
+\
+`#' List the directory content of the consolidated *xcmsStash*`\
+[`dir_tree`](https://fs.r-lib.org/reference/dir_tree.html)`(``d2``)`
 
-    ## /tmp/RtmpTIRc4k/consolidated_xcms_stash
+    ## /tmp/RtmpTHyPP1/consolidated_xcms_stash
     ## ├── OBJECT
     ## ├── _environment.json
     ## ├── chrom_peak_data
@@ -380,14 +413,18 @@ Finally, the *xcmsStash* package implements also the
 and
 [`readObject()`](https://rdrr.io/pkg/alabaster.base/man/readObject.html)
 methods from the
-*[alabaster.base](https://bioconductor.org/packages/3.23/alabaster.base)*
+*[alabaster.base](https://bioconductor.org/packages/3.24/alabaster.base)*
 package. Thus, the full stash, or also selected parts of a result object
 can be read using these functions. Loading below for example the
 `Spectra` object of the *xcms* result object using *alabaster*’s
 [`readObject()`](https://rdrr.io/pkg/alabaster.base/man/readObject.html)
 function:
 
-`` #' Read the `Spectra` object from the *xcmsStash* ``` `[`library`](https://rdrr.io/r/base/library.html)`(`[`alabaster.base`](https://github.com/ArtifactDB/alabaster.base)`)`` ``sps`` ``<-`` `[`readObject`](https://rdrr.io/pkg/alabaster.base/man/readObject.html)`(`[`file.path`](https://rdrr.io/r/base/file.path.html)`(``d2``, ``"spectra"``)``)`` ``sps`
+\
+`` #' Read the `Spectra` object from the *xcmsStash* ``\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`alabaster.base`](https://github.com/ArtifactDB/alabaster.base)`)`\
+`sps`` ``<-`` `[`readObject`](https://rdrr.io/pkg/alabaster.base/man/readObject.html)`(`[`file.path`](https://rdrr.io/r/base/file.path.html)`(``d2``, ``"spectra"``)``)`\
+`sps`
 
     ## MSn data (Spectra) with 8688 spectra in a MsBackendMzR backend:
     ##        msLevel     rtime scanIndex
@@ -417,20 +454,21 @@ Next to the alabaster-based stash format *xcmsStash* implements also a
 *plain text file*-based format (`PlainTextParam`), that stores all data
 as (human readable) tabulator delimited text files. Additional formats,
 such as the possibility to save *xcms* results in mzTab-M format
-(through the *[RmzTabM](https://bioconductor.org/packages/3.23/RmzTabM)*
+(through the *[RmzTabM](https://bioconductor.org/packages/3.24/RmzTabM)*
 package) will be added in future.
 
 ## Session information
 
+\
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R Under development (unstable) (2026-12-03 r91024)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.4 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -448,67 +486,72 @@ package) will be added in future.
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] alabaster.base_1.13.2 Spectra_1.23.3        S4Vectors_0.51.7     
-    ##  [4] BiocGenerics_0.59.12  generics_0.1.4        fs_2.1.0             
-    ##  [7] xcmsStash_0.97.1      MsStash_0.99.0        MsExperiment_1.15.0  
-    ## [10] ProtGenerics_1.45.0   xcms_4.11.2           BiocParallel_1.47.0  
-    ## [13] BiocStyle_2.40.0     
+    ##  [1] alabaster.base_1.15.0 Spectra_1.25.2        S4Vectors_0.53.1     
+    ##  [4] BiocGenerics_0.61.1   generics_0.1.4        fs_2.1.0             
+    ##  [7] xcmsStash_0.99.0      MsStash_1.1.1         MsExperiment_1.17.1  
+    ## [10] ProtGenerics_1.47.0   xcms_4.12.0           BiocParallel_1.49.0  
+    ## [13] BiocStyle_2.42.0     
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] DBI_1.3.0                   rlang_1.3.0                
+    ##   [1] DBI_1.4.0                   rlang_1.3.0                
     ##   [3] magrittr_2.0.5              clue_0.3-68                
-    ##   [5] MassSpecWavelet_1.79.2      otel_0.2.0                 
-    ##   [7] matrixStats_1.5.0           compiler_4.6.1             
-    ##   [9] PTMods_1.1.0                systemfonts_1.3.2          
-    ##  [11] vctrs_0.7.3                 reshape2_1.4.5             
+    ##   [5] MassSpecWavelet_1.81.0      otel_0.3.0                 
+    ##   [7] matrixStats_1.5.0           compiler_4.7.0             
+    ##   [9] PTMods_1.2.0                systemfonts_1.3.6          
+    ##  [11] vctrs_0.7.4                 reshape2_1.4.5             
     ##  [13] stringr_1.6.0               crayon_1.5.3               
-    ##  [15] pkgconfig_2.0.3             MetaboCoreUtils_1.21.1     
-    ##  [17] fastmap_1.2.0               XVector_0.53.0             
-    ##  [19] rmarkdown_2.31              preprocessCore_1.74.0      
-    ##  [21] ragg_1.5.2                  purrr_1.2.2                
-    ##  [23] xfun_0.60                   MultiAssayExperiment_1.39.0
+    ##  [15] pkgconfig_2.0.3             MetaboCoreUtils_1.23.0     
+    ##  [17] fastmap_1.2.0               XVector_0.55.0             
+    ##  [19] rmarkdown_2.32              preprocessCore_1.76.0      
+    ##  [21] ragg_1.6.0                  purrr_1.2.2                
+    ##  [23] xfun_0.63                   MultiAssayExperiment_1.41.2
     ##  [25] cachem_1.1.0                jsonlite_2.0.0             
-    ##  [27] progress_1.2.3              rhdf5filters_1.25.4        
-    ##  [29] DelayedArray_0.39.6         Rhdf5lib_2.1.0             
-    ##  [31] prettyunits_1.2.0           parallel_4.6.1             
+    ##  [27] progress_1.2.3              rhdf5filters_1.27.0        
+    ##  [29] DelayedArray_0.41.0         Rhdf5lib_2.3.0             
+    ##  [31] prettyunits_1.2.0           parallel_4.7.0             
     ##  [33] cluster_2.1.8.3             R6_2.6.1                   
     ##  [35] bslib_0.12.0                stringi_1.8.9              
-    ##  [37] RColorBrewer_1.1-3          limma_3.69.4               
-    ##  [39] GenomicRanges_1.65.1        jquerylib_0.1.4            
+    ##  [37] RColorBrewer_1.1-3          limma_4.0.0                
+    ##  [39] GenomicRanges_1.67.0        jquerylib_0.1.4            
     ##  [41] iterators_1.0.14            Rcpp_1.1.2                 
-    ##  [43] Seqinfo_1.3.0               bookdown_0.47              
-    ##  [45] SummarizedExperiment_1.43.0 knitr_1.51                 
-    ##  [47] IRanges_2.47.2              Matrix_1.7-6               
-    ##  [49] igraph_2.3.3                tidyselect_1.2.1           
-    ##  [51] MsExperimentStash_0.97.3    abind_1.4-8                
+    ##  [43] Seqinfo_1.5.0               bookdown_0.48              
+    ##  [45] SummarizedExperiment_1.45.0 knitr_1.52                 
+    ##  [47] IRanges_2.49.0              Matrix_1.7-7               
+    ##  [49] igraph_2.3.4                tidyselect_1.2.1           
+    ##  [51] MsExperimentStash_1.1.1     abind_1.4-8                
     ##  [53] yaml_2.3.12                 doParallel_1.0.17          
-    ##  [55] codetools_0.2-20            affy_1.91.0                
+    ##  [55] codetools_0.2-20            affy_1.92.0                
     ##  [57] lattice_0.23-1              tibble_3.3.1               
-    ##  [59] plyr_1.8.9                  Biobase_2.73.2             
-    ##  [61] S7_0.2.2                    evaluate_1.0.5             
-    ##  [63] desc_1.4.3                  alabaster.schemas_1.13.0   
-    ##  [65] pillar_1.11.1               affyio_1.83.0              
-    ##  [67] BiocManager_1.30.27         MatrixGenerics_1.25.0      
-    ##  [69] foreach_1.5.2               MSnbase_2.39.5             
+    ##  [59] plyr_1.8.9                  Biobase_2.75.1             
+    ##  [61] S7_1.0.1                    evaluate_1.0.5             
+    ##  [63] desc_1.4.3                  alabaster.schemas_1.15.0   
+    ##  [65] pillar_1.11.1               affyio_1.84.0              
+    ##  [67] BiocManager_1.30.27         MatrixGenerics_1.27.0      
+    ##  [69] foreach_1.5.2               MSnbase_2.40.0             
     ##  [71] MALDIquant_1.22.3           ncdf4_1.24                 
-    ##  [73] SpectraStash_0.99.1         hms_1.1.4                  
-    ##  [75] ggplot2_4.0.3               scales_1.4.0               
-    ##  [77] glue_1.8.1                  alabaster.matrix_1.12.0    
-    ##  [79] MsFeatures_1.21.0           lazyeval_0.2.3             
-    ##  [81] tools_4.6.1                 mzID_1.51.0                
-    ##  [83] data.table_1.18.6.1         QFeatures_1.23.1           
-    ##  [85] vsn_3.81.0                  mzR_2.47.0                 
-    ##  [87] XML_3.99-0.24               rhdf5_2.57.12              
-    ##  [89] grid_4.6.1                  impute_1.87.0              
-    ##  [91] tidyr_1.3.2                 MsCoreUtils_1.25.4         
-    ##  [93] PSMatch_1.17.0              HDF5Array_1.40.0           
-    ##  [95] cli_3.6.6                   textshaping_1.0.5          
-    ##  [97] S4Arrays_1.13.0             Chromatograms_1.3.3        
-    ##  [99] dplyr_1.2.1                 AnnotationFilter_1.37.0    
-    ## [101] pcaMethods_2.5.0            gtable_0.3.6               
-    ## [103] sass_0.4.10                 digest_0.6.39              
-    ## [105] SparseArray_1.13.2          htmlwidgets_1.6.4          
+    ##  [73] SpectraStash_0.99.7         hms_1.1.4                  
+    ##  [75] ggplot2_4.0.5               scales_1.4.0               
+    ##  [77] glue_1.8.1                  alabaster.matrix_1.14.0    
+    ##  [79] MsFeatures_1.23.0           lazyeval_0.2.3             
+    ##  [81] tools_4.7.0                 mzID_1.52.0                
+    ##  [83] data.table_1.18.6.1         QFeatures_1.25.1           
+    ##  [85] vsn_3.82.0                  mzR_2.49.0                 
+    ##  [87] XML_3.99-0.25               rhdf5_2.59.5               
+    ##  [89] grid_4.7.0                  impute_1.88.0              
+    ##  [91] tidyr_1.3.2                 MsCoreUtils_1.27.0         
+    ##  [93] PSMatch_1.18.0              HDF5Array_1.41.6           
+    ##  [95] cli_3.6.6                   textshaping_1.1.0          
+    ##  [97] S4Arrays_1.15.0             Chromatograms_1.5.1        
+    ##  [99] dplyr_1.2.1                 AnnotationFilter_1.39.0    
+    ## [101] pcaMethods_2.6.0            gtable_0.3.6               
+    ## [103] sass_0.5.0                  digest_0.6.39              
+    ## [105] SparseArray_1.15.0          htmlwidgets_1.6.4          
     ## [107] farver_2.1.2                htmltools_0.5.9            
     ## [109] pkgdown_2.2.1.9000          lifecycle_1.0.5            
-    ## [111] h5mread_1.4.0               statmod_1.5.2              
+    ## [111] h5mread_1.5.7               statmod_1.5.2              
     ## [113] MASS_7.3-66
+
+## License
+
+This vignette is distributed under a [CC BY-SA
+license](https://creativecommons.org/licenses/by-sa/4.0/).

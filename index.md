@@ -1,7 +1,6 @@
 # xcmsStash
 
-*A safe way to store your* xcms\* result objects in interoperable
-formats.\*
+A safe way to store your *xcms* result objects in interoperable formats.
 
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
@@ -9,17 +8,19 @@ developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.re
 [![Test-R-universe](https://github.com/RforMassSpectrometry/xcmsStash/workflows/Test-R-universe/badge.svg)](https://github.com/RforMassSpectrometry/xcmsStash/actions?query=workflow%3ATest-R-universe)
 [![:name status
 badge](https://rformassspectrometry.r-universe.dev/badges/:name)](https://rformassspectrometry.r-universe.dev/)
+[![codecov](https://codecov.io/gh/rformassspectrometry/xcmsStash/graph/badge.svg?token=dJP6EXUpvn)](https://codecov.io/gh/rformassspectrometry/xcmsStash)
 [![license](https://img.shields.io/badge/license-GPL--3.0-brightgreen.svg)](https://opensource.org/license/gpl-3.0)
 
 ------------------------------------------------------------------------
 
 ## Overview
 
-[**MsStash**](https://github.com/RforMassSpectrometry/MsStash) defines a
-framework for flexible, language-agnostic import and export formats for
-mass spectrometry (MS) data objects in R. The **xcmsStash** package
-extends this framework and implements the functionality to stash (and
-restore) result objects from the *xcms* Bioconductor package.
+The [**MsStash**](https://github.com/RforMassSpectrometry/MsStash)
+Bioconductor package defines a framework for flexible, language-agnostic
+import and export formats for mass spectrometry (MS) data objects in R.
+The **xcmsStash** package extends this framework and implements the
+functionality to stash (and restore) result objects from the *xcms*
+Bioconductor package.
 
 ------------------------------------------------------------------------
 
@@ -27,14 +28,16 @@ restore) result objects from the *xcms* Bioconductor package.
 
 To install the packages along with all its dependencies:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`` ``BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"RforMassSpectrometry/xcmsStash"``)`
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"xcmsStash"``)`
 
 ------------------------------------------------------------------------
 
 ## Key Features
 
-- 📦 Store/restore `XcmsExperiment` objects to/from portable, language
-  agnostic storage formats (stash)
+- 📦 Store/restore `XcmsExperiment` or `XcmsExperimentHdf5` objects
+  to/from portable, language agnostic storage formats (stash)
 - 🧩 Modular design via S4 **parameter classes** and generic methods
 - 🔄 Fully integrated with [Bioconductor](https://bioconductor.org)’s
   **alabaster.base** package.
@@ -55,6 +58,7 @@ To install the packages along with all its dependencies:
 ## Supported *xcms* result objects
 
 - `XcmsExperiment`
+- `XcmsExperimentHdf5`
 
 ------------------------------------------------------------------------
 
@@ -78,13 +82,13 @@ If you’re planning to contribute:
 
     - ## Tests in `tests/testthat/`
 
-## License
+## 📄 License
 
-This package is licensed under the **GPL 3.0 License**: 📄
-<https://opensource.org/license/gpl-3.0>
-
-Documentation (manuals, vignettes) is licensed under **CC BY-NC-SA
-4.0**: 📄 <https://creativecommons.org/licenses/by-nc-sa/4.0/>
+The *xcmsStash* code is provided under a
+[GPL-3](https://opensource.org/license/gpl-3.0) license. The
+documentation, including the manual pages and the vignettes, are
+distributed under a [CC
+BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
 ------------------------------------------------------------------------
 

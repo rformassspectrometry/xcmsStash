@@ -1,12 +1,20 @@
 # `XcmsExperiment` Stash
 
-`XcmsExperiment` *xcms* result objects can be stored to (or read from)
+[xcms::XcmsExperiment](https://rdrr.io/pkg/xcms/man/XcmsExperiment.html)
+or
+[xcms::XcmsExperimentHdf5](https://rdrr.io/pkg/xcms/man/XcmsExperimentHdf5.html)
+*xcms* result objects can be stored to (or read from)
 *XcmsExperimentStash*es using the `saveMsObject()` and `readMsObject()`
 functions which take a second argument `parameter` to select and
-configure the format of the stash. The XcmsExperimentStash extends the
+configure the format of the stash. The xcmsStash extends the
 [MsExperimentStash::MsExperimentStash](https://rdrr.io/pkg/MsExperimentStash/man/MsExperimentStash.html)
 defined in the *MsExperimentStash* package, i.e., it shares the same
-content, but adds the *xcms* preprocessing results to it.
+content, but adds the *xcms* preprocessing results to it. A
+self-contained, portable, stash can be created by passing
+`consolidate = TRUE` to the `saveMsObject()` (or `saveObject()`) call.
+This will ensure that also the data files for the full MS data are
+stored within the stash folder (resulting in an eventually much larger
+stash folder size).
 
 The supported stash formats are listed in the sections below.
 
@@ -27,13 +35,28 @@ saveMsObject(object, param, ...)
 
 # S4 method for class 'XcmsExperiment,AlabasterParam'
 readMsObject(object, param, ...)
+
+# S4 method for class 'XcmsExperimentHdf5,PlainTextParam'
+saveMsObject(object, param, ...)
+
+# S4 method for class 'XcmsExperimentHdf5,PlainTextParam'
+readMsObject(object, param, ...)
+
+# S4 method for class 'XcmsExperimentHdf5'
+saveObject(x, path, ...)
+
+# S4 method for class 'XcmsExperimentHdf5,AlabasterParam'
+saveMsObject(object, param, ...)
+
+# S4 method for class 'XcmsExperimentHdf5,AlabasterParam'
+readMsObject(object, param, ...)
 ```
 
 ## Arguments
 
 - object:
 
-  A `XcmsExperiment` object.
+  An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 
 - param:
 
@@ -54,11 +77,19 @@ readMsObject(object, param, ...)
 
 - x:
 
-  A `XcmsExperiment` object.
+  An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 
 - path:
 
   For `saveObject()`:
+
+## Value
+
+- `saveMsObject()` and `saveObject()` save the data to an xcmsStash and
+  don't return anything.
+
+- `readMsObject()` and
+  `readObject() return a restored *xcms* result object (either `XcmsExperiment`or`XcmsExperimentHdf5\`).
 
 ## Note
 
@@ -67,15 +98,15 @@ Overwriting an existing *XcmsExperimentStash* is not allowed.
 ## *alabaster*-based format, `AlabasterParam`
 
 This alabster stash format is the most complete and reliable way for
-long-term (and portable) storage of an `XcmsExperiment`. Objects can be
-saved or read from this stash format either using the `saveMsObject()`
-and `readMsObject()` functions together with an `AlabasterParam` object
-or also using the
+long-term (and portable) storage of an `XcmsExperiment` or
+`XcmsExperimentHdf5` object. Objects can be saved or read from this
+stash format either using the `saveMsObject()` and `readMsObject()`
+functions together with an `AlabasterParam` object or also using the
 [`alabaster.base::saveObject()`](https://rdrr.io/pkg/alabaster.base/man/saveObject.html)
 and
 [`alabaster.base::readObject()`](https://rdrr.io/pkg/alabaster.base/man/readObject.html)
 functions from the *alabaster.base* package. The alabaster stash format
-for `XcmsExperiment` extends the
+for `XcmsExperiment` and `XcmsExperimentHdf5` objects extends the
 [MsExperimentStash::MsExperimentStash](https://rdrr.io/pkg/MsExperimentStash/man/MsExperimentStash.html).
 Storage of the object's MS data and sample information is handled by the
 functions of the
@@ -86,6 +117,8 @@ alabaster functionality). Refer to the documentation of the
 [MsExperimentStash::MsExperimentStash](https://rdrr.io/pkg/MsExperimentStash/man/MsExperimentStash.html)
 for information on the format of the stored MS data and sample
 information. *xcms*-specific data/folders are:
+
+For `XcmsExperiment` objects:
 
 - *chrom_peaks*: the identified chromatographic peaks
   ([`chromPeaks()`](https://rdrr.io/pkg/xcms/man/XCMSnExp-class.html)),
@@ -101,7 +134,35 @@ information. *xcms*-specific data/folders are:
 
 - *xcms_experiment_process_history.json*: the object's
   [`processHistory()`](https://rdrr.io/pkg/xcms/man/XCMSnExp-class.html)
-  serialized as a JSON object.
+  serialized in JSON format.
+
+For `XcmsExperimentHdf5` objects:
+
+- The HDF5 file with the preprocessing results is copied into the stash
+  folder (same file name as the original HDF5 file).
+
+- *hdf5_file* folder: contains the `character(1)` with the file name of
+  the HDF5 file with the *xcms* preprocessing results.
+
+- *hdf5_mod_count* folder: contains the content of the object's
+  `@hdf5_mod_count` slot (an `integer(1)`).
+
+- *sample_id* folder: contains the `character` vector with the IDs of
+  the individual samples in the result object.
+
+- *chrom_peaks_ms_level* folder: contains the `integer` vector with the
+  MS level(s) in which chromatographic peak detection(s) was/were
+  performed.
+
+- *gap_peaks_ms_level* folder: contains the `integer` vector with the MS
+  level(s) in which gap-filling was performed.
+
+- *features_ms_level* folder: contains the `integer` vector with the MS
+  levels for which features were defined.
+
+- *xcms_experiment_process_history.json* file: the object's
+  [`processHistory()`](https://rdrr.io/pkg/xcms/man/XCMSnExp-class.html)
+  serialized in JSON format.
 
 ## Text file-based format, `PlainTextParam`
 
@@ -112,6 +173,8 @@ files. Each of these files has the row names (representing either the
 chromatographic peak IDs or feature IDs) written as first column and the
 column names as first row. The files grouped by preprocessing result
 are:
+
+For `XcmsExperiment` objects:
 
 - Chromatographic peak detection results are stored in
   *xcms_experiment_chrom_peaks.txt*
@@ -134,6 +197,37 @@ are:
   ([`processHistory()`](https://rdrr.io/pkg/xcms/man/XCMSnExp-class.html))
   is stored in JSON format to *xcms_experiment_process_history.json*.
 
+For `XcmsExperimentHdf5` objects: contents of the individual slots of
+the object are saved using
+[`writeLines()`](https://rdrr.io/r/base/writeLines.html) to one text
+file per slot.
+
+- The HDF5 file with the preprocessing results is copied into the stash
+  folder (same file name as the original HDF5 file).
+
+- *xcms_experiment_hdf5_hdf5_file.txt* file: the name of the HDF5 file
+  with the preprocessing results (content of the `@hdf5_file` slot of
+  the object).
+
+- *xcms_experiment_hdf5_hdf5_mod_count.txt* file: the `integer(1)` from
+  the `@hdf5_mod_count` slot of the object.
+
+- *xcms_experiment_hdf5_sample_id.txt* file: the IDs of the individual
+  samples, saved one per line in the txt file.
+
+- *xcms_experiment_hdf5_chrom_peaks_ms_level.txt* file: the MS level(s)
+  in which chromatographic peak detection was performed (one per line).
+
+- *xcms_experiment_hdf5_gap_peaks_ms_level.txt* file: the MS level(s) in
+  which gap-filling was performed (one per line).
+
+- *xcms_experiment_hdf5_featrures_ms_level.txt* file: the MS level(s) in
+  which features were defined (one per line).
+
+- *xcms_experiment_process_history.json* file: the object's
+  [`processHistory()`](https://rdrr.io/pkg/xcms/man/XCMSnExp-class.html)
+  serialized in JSON format.
+
 ## Author
 
 Philippine Louail, Johannes Rainer
@@ -146,7 +240,7 @@ Philippine Louail, Johannes Rainer
 library(xcms)
 #> Loading required package: BiocParallel
 #> 
-#> This is xcms version 4.11.2 
+#> This is xcms version 4.12.0 
 library(Spectra)
 #> Loading required package: S4Vectors
 #> Loading required package: stats4
@@ -196,19 +290,13 @@ library(MsExperiment)
 #>     smooth
 xmse <- loadXcmsData()
 
-## Ensure all parameter objects in the object's process history are in
-## the latest format.
-xmse@processHistory <- lapply(xmse@processHistory, function(z) {
-    z@param <- updateObject(z@param)
-    z
-})
-
 ## Define the path where to create the XcmsExperimentStash
 d <- file.path(tempdir(), "xcms_stash")
 
 ## Save the XcmsExperiment to a stash in alabaster format; Note: with
-## `consolidate = TRUE` the MS data files are also **copied** into the
-## stash
+## `consolidate = TRUE` also the MS data files are **copied** into the
+## stash folder, creating a bigger, but portable and self-contained
+## archive
 saveMsObject(xmse, AlabasterParam(d), consolidate = TRUE)
 
 ## Show the content of the stash folder
@@ -219,7 +307,7 @@ library(fs)
 #> 
 #>     path
 dir_tree(d)
-#> /tmp/Rtmpa7zbc9/xcms_stash
+#> /tmp/RtmpRm9Mix/xcms_stash
 #> ├── OBJECT
 #> ├── _environment.json
 #> ├── chrom_peak_data
