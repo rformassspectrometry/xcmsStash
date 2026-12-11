@@ -50,6 +50,13 @@ such as \code{consolidate}. For \code{readMsObject()}: optional arguments for th
 
 \item{path}{For \code{saveObject()}:}
 }
+\value{
+\itemize{
+\item \code{saveMsObject()} and \code{saveObject()} save the data to an xcmsStash and
+don't return anything.
+\item \code{readMsObject()} and \verb{readObject() return a restored *xcms* result object (either }XcmsExperiment\code{or}XcmsExperimentHdf5`).
+}
+}
 \description{
 \link[xcms:XcmsExperiment]{xcms::XcmsExperiment} or \link[xcms:XcmsExperimentHdf5]{xcms::XcmsExperimentHdf5} \emph{xcms} result objects
 can be stored to (or read from) \emph{XcmsExperimentStash}es using the

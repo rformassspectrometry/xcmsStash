@@ -1,6 +1,6 @@
 # xcmsStash
 
-*A safe way to store your *xcms* result objects in interoperable formats.*
+A safe way to store your *xcms* result objects in interoperable formats.
 
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![Test-R-universe](https://github.com/RforMassSpectrometry/xcmsStash/workflows/Test-R-universe/badge.svg)](https://github.com/RforMassSpectrometry/xcmsStash/actions?query=workflow%3ATest-R-universe)
@@ -25,7 +25,7 @@ To install the packages along with all its dependencies:
 
 ```r
 install.packages("BiocManager")
-BiocManager::install("RforMassSpectrometry/xcmsStash")
+BiocManager::install("xcmsStash")
 ```
 
 ---
@@ -73,13 +73,12 @@ If you're planning to contribute:
    - Tests in `tests/testthat/`
 ---
 
-## License
+## 📄 License
 
-This package is licensed under the **GPL 3.0 License**:
-📄 [https://opensource.org/license/gpl-3.0](https://opensource.org/license/gpl-3.0)
-
-Documentation (manuals, vignettes) is licensed under **CC BY-NC-SA 4.0**:
-📄 [https://creativecommons.org/licenses/by-nc-sa/4.0/](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+The *xcmsStash* code is provided under a
+[GPL-3](https://opensource.org/license/gpl-3.0) license. The documentation,
+including the manual pages and the vignettes, are distributed under a [CC
+BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
 ---
 

@@ -70,6 +70,7 @@ library(xcms)
 library(MsExperiment)
 library(xcmsStash)
 
+#' Load the xcms result object.
 xmse <- loadXcmsData("xmse")
 xmse
 ```
@@ -224,3 +225,8 @@ possibility to save *xcms* results in mzTab-M format (through the
 ```{r session-information}
 sessionInfo()
 ```
+
+# License
+
+This vignette is distributed under a [CC BY-SA
+license](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -131,6 +131,14 @@
 #'     `readMsObject()` call to restore the `Spectra` object (such as
 #'     `spectraPath`). See [SpectraStash::SpectraStash] for more information.
 #'
+#' @return
+#'
+#' - `saveMsObject()` and `saveObject()` save the data to an xcmsStash and
+#'   don't return anything.
+#'
+#' - `readMsObject()` and `readObject() return a restored *xcms* result object
+#'   (either `XcmsExperiment` or `XcmsExperimentHdf5`).
+#'
 #' @author Philippine Louail, Johannes Rainer
 #'
 #' @examples
