@@ -115,7 +115,9 @@
 #' @section mzTab-M file format, `MzTabMParam`:
 #'
 #' `saveMsObject()` with `MzTabMParam` allows to save *xcms* result objects
-#' from a mzTab-M file-based stash. The file grouped by preprocessing result
+#' from a mzTab-M file-based stash. The default exported columns are defined in
+#' [XcmsExperiment-mzTab-M], follow the documentation to add additional
+#' information to the mzTab-M file. The file grouped by preprocessing result
 #' are:
 #'
 #' For `XcmsExperiment` objects:
@@ -135,9 +137,14 @@
 #' @param object An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 #'
 #' @param param The parameter object to select and configure the stash format.
-#'     Either [MsStash::AlabasterParam] or [MsStash::PlainTextParam].
+#'     One of [MsStash::AlabasterParam], [MsStash::PlainTextParam] or
+#'     [MsStash::MzTabMParam].
 #'
-#' @param path For `saveObject()`:
+#' @param path For `saveObject()`: `character(1)` with the path where the
+#'     object should be stored in.
+#'
+#' @param id For `saveMsObject()` with [MsStash::MzTabMParam]: file *id* of the
+#'     MzTab-M file.
 #'
 #' @param x An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 #'
@@ -309,10 +316,10 @@ setMethod("readMsObject", signature(object = "XcmsExperiment",
 #' @importFrom RmzTabM writeMzTabM
 setMethod("saveMsObject", signature(object = "XcmsExperiment",
                                     param = "MzTabMParam"),
-          function(object, param, ...) {
+          function(object, param, id, ...) {
               fl <- file.path(param@path, "mztabm_stash.mztab")
               ## Generate MzTabM object
-              mzt <- MzTabM(object, ...)
+              mzt <- MzTabM(object, id = id, ...)
               writeMzTabM(mzt, fl, validate = FALSE)
           })
 

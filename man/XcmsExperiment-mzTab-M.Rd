@@ -9,15 +9,15 @@
 \S4method{MzTabM}{XcmsExperiment}(
   mtd,
   id = character(),
-  sampleCols. = sampleCols(),
-  msRunCols. = msRunCols(),
-  assayCols. = assayCols(),
+  sampleCols. = sampleCols(sample = "sample_name"),
+  msRunCols. = msRunCols(location = "spectraOrigin"),
+  assayCols. = assayCols(assay = "spectraOrigin"),
   groups = character(),
   group_description = character(),
   group_type = character(),
   group_datatype = character(),
   group_unit = character(),
-  smfCols. = character(),
+  smfCols. = smfCols(exp_mass_to_charge = "mzmed", retention_time_in_seconds = "rtmed"),
   ...
 )
 
@@ -35,7 +35,8 @@ to compile the \code{MzTabM} object.}
 individual sample fields (with names being the name of the mzTab-M field
 and values the respective column name in \code{sampleData()}). The
 \code{\link[RmzTabM:sampleCols]{sampleCols()}} function can be used to define this parameter. See also
-\code{\link[RmzTabM:mtdSample]{mtdSample()}} and \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.}
+\code{\link[RmzTabM:mtdSample]{mtdSample()}} and \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
+\emph{Default:} \code{sampleCols(sample = "sample_name")}}
 
 \item{msRunCols.}{named \code{character} vector defining the columns in the
 \code{XcmsExperiment}'s \code{sampleData()} containing information on the MS
@@ -43,7 +44,8 @@ runs (with names being the name of the mzTab-M field and values the
 respective column name in \code{sampleData()}). Required fields/parameters are
 \code{location}. The \code{\link[RmzTabM:msRunCols]{msRunCols()}} function can be used
 to define this parameter. See also \code{\link[RmzTabM:mtdMsRun]{mtdMsRun()}} and
-\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.}
+\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
+\emph{Default:} \code{msRunCols(location = "spectraOrigin")}}
 
 \item{assayCols.}{named \code{character} vector defining the columns in the
 \code{XcmsExperiment}'s \code{sampleData()} containing information for the
@@ -51,7 +53,8 @@ individual assays fields (with names being the name of the mzTab-M field
 and values the respective column name in \code{sampleData()}). Parameter/field
 \code{assay} is mandatory. The \code{\link[RmzTabM:assayCols]{assayCols()}} function can be used to assist
 compiling this parameter. See \code{\link[RmzTabM:mtdAssay]{mtdAssay()}} and
-\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.}
+\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
+\emph{Default:} \code{assayCols(assay = "spectraOrigin")}}
 
 \item{groups}{For \code{MzTabM()}: \code{character} with the name(s) of the column(s)
 in the \code{XcmsExperiment}'s \code{sampleData()} that should be used as
@@ -97,7 +100,8 @@ Mappings to columns not present in the \code{XcmsExperiment}'s
 \code{featureDefinitions()} are ignored. Supports also the definition of
 additional, optional columns to be added as \emph{opt} columns to the SMF
 section. For \code{MzTabM()}: an empty \code{character()} (the default) will skip
-generation of the SMF section.}
+generation of the SMF section.
+\emph{Default:} \code{smfCols(exp_mass_to_charge = "mzmed", retention_time_in_seconds = "rtmed")}}
 
 \item{...}{For \code{MzTabM()}: additional arguments to be passed to
 \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} such as \code{average_function}, \code{variation_function}

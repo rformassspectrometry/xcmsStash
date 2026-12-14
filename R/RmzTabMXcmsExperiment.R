@@ -65,6 +65,7 @@
 #'     `assay` is mandatory. The [assayCols()] function can be used to assist
 #'     compiling this parameter. See [mtdAssay()] and
 #'     [mtdFromSampleData()] for more information.
+#'     *Default:* `assayCols(assay = "spectraOrigin")`
 #'
 #' @param group_datatype For `MzTabM()`: optional `character` defining the data
 #'     type of the values (i.e., study variables) for the study variable group.
@@ -112,6 +113,7 @@
 #'     `location`. The [msRunCols()] function can be used
 #'     to define this parameter. See also [mtdMsRun()] and
 #'     [mtdFromSampleData()] for more information.
+#'     *Default:* `msRunCols(location = "spectraOrigin")`
 #'
 #' @param mtd For `MzTabM()`: `XcmsExperiment` containing all information
 #'     to compile the `MzTabM` object.
@@ -124,6 +126,7 @@
 #'     and values the respective column name in `sampleData()`). The
 #'     [sampleCols()] function can be used to define this parameter. See also
 #'     [mtdSample()] and [mtdFromSampleData()] for more information.
+#'     *Default:* `sampleCols(sample = "sample_name")`
 #'
 #' @param smfCols. For `MzTabM()` and `smf()`: named `character` defining which
 #'     column names in the `XcmsExperiment`'s `featureDefinitions()` (values of
@@ -134,6 +137,8 @@
 #'     additional, optional columns to be added as *opt* columns to the SMF
 #'     section. For `MzTabM()`: an empty `character()` (the default) will skip
 #'     generation of the SMF section.
+#'     *Default:* `smfCols(exp_mass_to_charge = "mzmed",
+#'                         retention_time_in_seconds = "rtmed")`
 #'
 #' @param ... For `MzTabM()`: additional arguments to be passed to
 #'     [mtdFromSampleData()] such as `average_function`, `variation_function`
@@ -243,11 +248,14 @@ NULL
 #' @importFrom utils packageVersion
 setMethod("MzTabM", signature(mtd = "XcmsExperiment"),
           function(mtd, id = character(),
-                   sampleCols. = sampleCols(), msRunCols. = msRunCols(),
-                   assayCols. = assayCols(), groups = character(),
+                   sampleCols. = sampleCols(sample = "sample_name"),
+                   msRunCols. = msRunCols(location = "spectraOrigin"),
+                   assayCols. = assayCols(assay = "spectraOrigin"),
+                   groups = character(),
                    group_description = character(), group_type = character(),
                    group_datatype = character(), group_unit = character(),
-                   smfCols. = character(), ...) {
+                   smfCols. = smfCols(exp_mass_to_charge = "mzmed",
+                                    retention_time_in_seconds = "rtmed"), ...) {
             xcms_v <- paste0("[MS, MS:1001582, xcms, ",
                             packageVersion("xcms"), "]")
             m <- mtdSkeleton(
@@ -263,7 +271,7 @@ setMethod("MzTabM", signature(mtd = "XcmsExperiment"),
                         group_datatype = group_datatype,
                         group_unit = group_unit, ...))
             res <- MzTabM(mtd = mtdSort(m))
-            if (length(smfCols.)) {
+            if (length(smfCols.) & nrow(featureDefinitions(mtd))) {
                 res@mtd <- setMtdField(mtd(res), field = "mzTab-profile",
                                         value = "M+F", replace = TRUE)
                 res@smf <- .smf_from_xcms(mtd, smfCols. = smfCols.)

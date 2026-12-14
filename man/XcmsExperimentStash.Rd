@@ -26,7 +26,7 @@
 
 \S4method{readMsObject}{XcmsExperiment,AlabasterParam}(object, param, ...)
 
-\S4method{saveMsObject}{XcmsExperiment,MzTabMParam}(object, param, ...)
+\S4method{saveMsObject}{XcmsExperiment,MzTabMParam}(object, param, id, ...)
 
 \S4method{saveMsObject}{XcmsExperimentHdf5,PlainTextParam}(object, param, ...)
 
@@ -44,7 +44,8 @@
 \item{object}{An \code{XcmsExperiment} or \code{XcmsExperimentHdf5} object.}
 
 \item{param}{The parameter object to select and configure the stash format.
-Either \link[MsStash:AlabasterParam]{MsStash::AlabasterParam} or \link[MsStash:PlainTextParam]{MsStash::PlainTextParam}.}
+One of \link[MsStash:AlabasterParam]{MsStash::AlabasterParam}, \link[MsStash:PlainTextParam]{MsStash::PlainTextParam} or
+\link[MsStash:MzTabMParam]{MsStash::MzTabMParam}.}
 
 \item{...}{For \code{saveMsObject()}: optional arguments passed down to the
 \code{saveMsObject()} function to stash the \code{Spectra} object (if present),
@@ -56,7 +57,11 @@ optional arguments for the MzTabM builder (see \link{XcmsExperiment-mzTab-M})
 
 \item{x}{An \code{XcmsExperiment} or \code{XcmsExperimentHdf5} object.}
 
-\item{path}{For \code{saveObject()}:}
+\item{path}{For \code{saveObject()}: \code{character(1)} with the path where the
+object should be stored in.}
+
+\item{id}{For \code{saveMsObject()} with \link[MsStash:MzTabMParam]{MsStash::MzTabMParam}: file \emph{id} of the
+MzTab-M file.}
 }
 \value{
 \itemize{
@@ -189,7 +194,9 @@ which features were defined (one per line).
 
 
 \code{saveMsObject()} with \code{MzTabMParam} allows to save \emph{xcms} result objects
-from a mzTab-M file-based stash. The file grouped by preprocessing result
+from a mzTab-M file-based stash. The default exported columns are defined in
+\link{XcmsExperiment-mzTab-M}, follow the documentation to add additional
+information to the mzTab-M file. The file grouped by preprocessing result
 are:
 
 For \code{XcmsExperiment} objects:
