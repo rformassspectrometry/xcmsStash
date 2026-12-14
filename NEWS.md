@@ -1,4 +1,10 @@
-# *MsExperimentStash* 0.97
+# *xcmsStash* 0.99
+
+## Changes in version 0.99.0
+
+- Prepare for Bioconductor submission.
+
+# *xcmsStash* 0.97
 
 ## Changes in version 0.97.3
 

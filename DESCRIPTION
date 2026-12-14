@@ -1,6 +1,6 @@
 Package: xcmsStash
 Title: Serialize and Restore xcms Result Objects in Interoperable File Formats
-Version: 0.97.3
+Version: 0.99.0
 Authors@R:
     c(person(given = "Johannes", family = "Rainer",
              email = "Johannes.Rainer@eurac.edu",
@@ -12,7 +12,7 @@ Authors@R:
              comment = c(ORCID = "0009-0007-5429-6846")),
       person(given = "Gabriele", family = "Tomè",
              email = "gabriele.tome@eurac.edu",
-             role = c("ctb"),
+             role = c("aut"),
              comment = c(ORCID = "0000-0002-3976-6068",
              fnd = "MetaRbolomics4Galaxy project (CUP: D53C25001030003) co-funded by the Autonomous Province of Bolzano under the Joint Projects South Tyrol–Germany 2025 program.")))
 Description: The serialization mechanism of R allows to save and load R data
