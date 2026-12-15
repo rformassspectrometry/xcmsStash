@@ -7,20 +7,21 @@
 #' @description
 #'
 #' The `MzTabM()` method for the [xcms::XcmsExperiment] class compiles a
-#' [MzTabM] data object from the content and data of the `XcmsExperiment`
-#' object passed through the function's first parameter (`mtd`). The function
-#' extracts relevant information from the `XcmsExperiment`'s
-#' `featureDefinitions()` and `sampleData()`. The `XcmsExperiment`'s
-#' `featureDefinitions()` is expected to contain necessary information to
-#' characterize the individual features. The `sampleData()` should
-#' provide experiment and sample information for the mzTab-M metadata section.
-#' `MzTabM()` uses the [mtdFromSampleData()] and `smf()` method (described
-#' below) to compile the mzTab-M's MTD and SMF sections, respectively.
+#' [RmzTabM::MzTabM] data object from the content and data of the
+#' `XcmsExperiment` object passed through the function's first parameter
+#' (`mtd`). The function extracts relevant information from the
+#' `XcmsExperiment`'s `featureDefinitions()` and `sampleData()`. The
+#' `XcmsExperiment`'s `featureDefinitions()` is expected to contain necessary
+#' information to characterize the individual features. The `sampleData()`
+#' should provide experiment and sample information for the mzTab-M metadata
+#' section. `MzTabM()` uses the [RmzTabM::mtdFromSampleData()] and `smf()`
+#' method (described below) to compile the mzTab-M's MTD and SMF sections,
+#' respectively.
 #'
 #' - **MTD** section: information is extracted from the `XcmsExperiment`'s
 #'   `sampleData()`. If not already present, relevant and required information
-#'   should be added to the `sampleData()`. The [mtdFromSampleData()] function
-#'   is used to extract and compile the MTD section.
+#'   should be added to the `sampleData()`. The [RmzTabM::mtdFromSampleData()]
+#'   function is used to extract and compile the MTD section.
 #'
 #' - **SMF** section: the small molecule feature section is compiled from the
 #'   `XcmsExperiment`'s `featureDefinitions()` (for feature characteristics) and
@@ -31,23 +32,26 @@
 #'
 #' @section Generate mzTab-M content from a `XcmsExperiment`:
 #'
-#' - `MzTabM()`: function to compile a [MzTabM] object from the information
-#'   available in the `XcmsExperiment`. The resulting `MzTabM` object
-#'   should be completed by adding additional metadata through e.g.
-#'   [setMtdInstrument()], [setMtdDatabase()], [setMtdCv()], [setMtdContact()],
-#'   [setMtdProtocol()] or [setMtdField()]. See [mtdFromSampleData()] for
-#'   details and parameters to compile the MTD section. See `smf()` below for
-#'   information and parameters to compile the SMF section. Note that the SMF
-#'   section is only created if `smfCols.` is defined and not empty.
-#'   See [MTD-export] for more details on the mzTab-M metadata and [SMF-export]
-#'   for fields/columns to characterize features in an SMF section.
+#' - `MzTabM()`: function to compile a [RmzTabM::MzTabM] object from the
+#'   information available in the `XcmsExperiment`. The resulting `MzTabM`
+#'   object should be completed by adding additional metadata through e.g.
+#'   [RmzTabM::setMtdInstrument()], [RmzTabM::setMtdDatabase()],
+#'   [RmzTabM::setMtdCv()], [RmzTabM::setMtdContact()],
+#'   [RmzTabM::setMtdProtocol()] or [RmzTabM::setMtdField()]. See
+#'   [RmzTabM::mtdFromSampleData()] for details and parameters to compile the
+#'   MTD section. See `smf()` below for information and parameters to compile
+#'   the SMF section. Note that the SMF section is only created if `smfCols.`
+#'   is defined and not empty. See [RmzTabM::MTD-export] for more details on
+#'   the mzTab-M metadata and [RmzTabM::SMF-export] for fields/columns to
+#'   characterize features in an SMF section.
 #'
 #' - `smf()`: generate a SMF matrix from `XcmsExperiment`'s *featureValues*
 #'   which contains the feature abundances. Parameter `smfCols.` defines the
 #'   mapping between SMF field names and column names in the `XcmsExperiment`'s
 #'   `featureDefinitions()`. The `smfCols()` function can be used to assist
 #'   compiling this mapping. SMF field *exp_mass_to_charge* is mandatory. See
-#'   also [SMF-export] for details and description of the individual fields.
+#'   also [RmzTabM::SMF-export] for details and description of the individual
+#'   fields.
 #'
 #' - `smfCols()`: allows to define which columns of the `XcmsExperiment`'s
 #'   `featureDefinitions()` should be used as columns characterizing the
@@ -55,16 +59,17 @@
 #'   `exp_mass_to_charge`) represents one of the mzTab-M SMF fields (columns).
 #'   Using e.g. `exp_mass_to_charge = "mzmed"` would use the `"mzmed"` column
 #'   of the `featureDefinitions()` as `exp_mass_to_charge` field/column of the
-#'   mzTab-M SMF section. See [SMF-export] for details on the individual SMF
-#'   fields. Same function of [SummarizedExperiment-mzTab-M].
+#'   mzTab-M SMF section. See [RmzTabM::SMF-export] for details on the
+#'   individual SMF fields. Same function of
+#'   [RmzTabM::SummarizedExperiment-mzTab-M].
 #'
 #' @param assayCols. named `character` vector defining the columns in the
 #'     `XcmsExperiment`'s `sampleData()` containing information for the
 #'     individual assays fields (with names being the name of the mzTab-M field
 #'     and values the respective column name in `sampleData()`). Parameter/field
-#'     `assay` is mandatory. The [assayCols()] function can be used to assist
-#'     compiling this parameter. See [mtdAssay()] and
-#'     [mtdFromSampleData()] for more information.
+#'     `assay` is mandatory. The [RmzTabM::assayCols()] function can be used to
+#'     assist compiling this parameter. See [RmzTabM::mtdAssay()] and
+#'     [RmzTabM::mtdFromSampleData()] for more information.
 #'     *Default:* `assayCols(assay = "spectraOrigin")`
 #'
 #' @param group_datatype For `MzTabM()`: optional `character` defining the data
@@ -110,9 +115,9 @@
 #'     `XcmsExperiment`'s `sampleData()` containing information on the MS
 #'     runs (with names being the name of the mzTab-M field and values the
 #'     respective column name in `sampleData()`). Required fields/parameters are
-#'     `location`. The [msRunCols()] function can be used
-#'     to define this parameter. See also [mtdMsRun()] and
-#'     [mtdFromSampleData()] for more information.
+#'     `location`. The [RmzTabM::msRunCols()] function can be used
+#'     to define this parameter. See also [RmzTabM::mtdMsRun()] and
+#'     [RmzTabM::mtdFromSampleData()] for more information.
 #'     *Default:* `msRunCols(location = "spectraOrigin")`
 #'
 #' @param mtd For `MzTabM()`: `XcmsExperiment` containing all information
@@ -124,9 +129,9 @@
 #'     `XcmsExperiment`'s `sampleData()` containing information for the
 #'     individual sample fields (with names being the name of the mzTab-M field
 #'     and values the respective column name in `sampleData()`). The
-#'     [sampleCols()] function can be used to define this parameter. See also
-#'     [mtdSample()] and [mtdFromSampleData()] for more information.
-#'     *Default:* `sampleCols(sample = "sample_name")`
+#'     [RmzTabM::sampleCols()] function can be used to define this parameter.
+#'     See also [RmzTabM::mtdSample()] and [RmzTabM::mtdFromSampleData()] for
+#'     more information. *Default:* `sampleCols(sample = "sample_name")`
 #'
 #' @param smfCols. For `MzTabM()` and `smf()`: named `character` defining which
 #'     column names in the `XcmsExperiment`'s `featureDefinitions()` (values of
@@ -141,12 +146,12 @@
 #'                         retention_time_in_seconds = "rtmed")`
 #'
 #' @param ... For `MzTabM()`: additional arguments to be passed to
-#'     [mtdFromSampleData()] such as `average_function`, `variation_function`
-#'     or `description`
+#'     [RmzTabM::mtdFromSampleData()] such as `average_function`,
+#'     `variation_function` or `description`
 #'
 #' @return
 #'
-#' - The `MzTabM()` function returns a [MzTabM] object.
+#' - The `MzTabM()` function returns a [RmzTabM::MzTabM] object.
 #'
 #' - `smfCols()` returns a named `character` vector.
 #'

@@ -49,9 +49,8 @@ One of \link[MsStash:AlabasterParam]{MsStash::AlabasterParam}, \link[MsStash:Pla
 
 \item{...}{For \code{saveMsObject()}: optional arguments passed down to the
 \code{saveMsObject()} function to stash the \code{Spectra} object (if present),
-such as \code{consolidate}.
-For \code{saveMsObject()} of \code{MzTabMParam}: optional For \code{readMsObject()}:
-optional arguments for the MzTabM builder (see \link{XcmsExperiment-mzTab-M})
+such as \code{consolidate}. For \code{saveMsObject()} of \code{MzTabMParam} see the
+mzTab-M file format section.
 \code{readMsObject()} call to restore the \code{Spectra} object (such as
 \code{spectraPath}). See \link[SpectraStash:SpectraStash]{SpectraStash::SpectraStash} for more information.}
 
@@ -194,10 +193,10 @@ which features were defined (one per line).
 
 
 \code{saveMsObject()} with \code{MzTabMParam} allows to save \emph{xcms} result objects
-from a mzTab-M file-based stash. The default exported columns are defined in
+to a mzTab-M file-based stash. The default exported columns are defined in
 \link{XcmsExperiment-mzTab-M}, follow the documentation to add additional
-information to the mzTab-M file. The file grouped by preprocessing result
-are:
+information to the mzTab-M file via \code{...} parameters. The file grouped by
+preprocessing result are:
 
 For \code{XcmsExperiment} objects:
 \itemize{

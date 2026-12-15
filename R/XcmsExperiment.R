@@ -115,10 +115,10 @@
 #' @section mzTab-M file format, `MzTabMParam`:
 #'
 #' `saveMsObject()` with `MzTabMParam` allows to save *xcms* result objects
-#' from a mzTab-M file-based stash. The default exported columns are defined in
+#' to a mzTab-M file-based stash. The default exported columns are defined in
 #' [XcmsExperiment-mzTab-M], follow the documentation to add additional
-#' information to the mzTab-M file. The file grouped by preprocessing result
-#' are:
+#' information to the mzTab-M file via `...` parameters. The file grouped by
+#' preprocessing result are:
 #'
 #' For `XcmsExperiment` objects:
 #'
@@ -150,9 +150,8 @@
 #'
 #' @param ... For `saveMsObject()`: optional arguments passed down to the
 #'     `saveMsObject()` function to stash the `Spectra` object (if present),
-#'     such as `consolidate`.
-#'     For `saveMsObject()` of `MzTabMParam`: optional For `readMsObject()`:
-#'     optional arguments for the MzTabM builder (see [XcmsExperiment-mzTab-M])
+#'     such as `consolidate`. For `saveMsObject()` of `MzTabMParam` see the
+#'     mzTab-M file format section.
 #'     `readMsObject()` call to restore the `Spectra` object (such as
 #'     `spectraPath`). See [SpectraStash::SpectraStash] for more information.
 #'

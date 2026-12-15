@@ -34,26 +34,26 @@ to compile the \code{MzTabM} object.}
 \code{XcmsExperiment}'s \code{sampleData()} containing information for the
 individual sample fields (with names being the name of the mzTab-M field
 and values the respective column name in \code{sampleData()}). The
-\code{\link[RmzTabM:sampleCols]{sampleCols()}} function can be used to define this parameter. See also
-\code{\link[RmzTabM:mtdSample]{mtdSample()}} and \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
-\emph{Default:} \code{sampleCols(sample = "sample_name")}}
+\code{\link[RmzTabM:sampleCols]{RmzTabM::sampleCols()}} function can be used to define this parameter.
+See also \code{\link[RmzTabM:mtdSample]{RmzTabM::mtdSample()}} and \code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} for
+more information. \emph{Default:} \code{sampleCols(sample = "sample_name")}}
 
 \item{msRunCols.}{named \code{character} vector defining the columns in the
 \code{XcmsExperiment}'s \code{sampleData()} containing information on the MS
 runs (with names being the name of the mzTab-M field and values the
 respective column name in \code{sampleData()}). Required fields/parameters are
-\code{location}. The \code{\link[RmzTabM:msRunCols]{msRunCols()}} function can be used
-to define this parameter. See also \code{\link[RmzTabM:mtdMsRun]{mtdMsRun()}} and
-\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
+\code{location}. The \code{\link[RmzTabM:msRunCols]{RmzTabM::msRunCols()}} function can be used
+to define this parameter. See also \code{\link[RmzTabM:mtdMsRun]{RmzTabM::mtdMsRun()}} and
+\code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} for more information.
 \emph{Default:} \code{msRunCols(location = "spectraOrigin")}}
 
 \item{assayCols.}{named \code{character} vector defining the columns in the
 \code{XcmsExperiment}'s \code{sampleData()} containing information for the
 individual assays fields (with names being the name of the mzTab-M field
 and values the respective column name in \code{sampleData()}). Parameter/field
-\code{assay} is mandatory. The \code{\link[RmzTabM:assayCols]{assayCols()}} function can be used to assist
-compiling this parameter. See \code{\link[RmzTabM:mtdAssay]{mtdAssay()}} and
-\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for more information.
+\code{assay} is mandatory. The \code{\link[RmzTabM:assayCols]{RmzTabM::assayCols()}} function can be used to
+assist compiling this parameter. See \code{\link[RmzTabM:mtdAssay]{RmzTabM::mtdAssay()}} and
+\code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} for more information.
 \emph{Default:} \code{assayCols(assay = "spectraOrigin")}}
 
 \item{groups}{For \code{MzTabM()}: \code{character} with the name(s) of the column(s)
@@ -104,34 +104,35 @@ generation of the SMF section.
 \emph{Default:} \code{smfCols(exp_mass_to_charge = "mzmed", retention_time_in_seconds = "rtmed")}}
 
 \item{...}{For \code{MzTabM()}: additional arguments to be passed to
-\code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} such as \code{average_function}, \code{variation_function}
-or \code{description}}
+\code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} such as \code{average_function},
+\code{variation_function} or \code{description}}
 
 \item{object}{A \code{XcmsExperiment}.}
 }
 \value{
 \itemize{
-\item The \code{MzTabM()} function returns a \link[RmzTabM:MzTabM]{MzTabM} object.
+\item The \code{MzTabM()} function returns a \link[RmzTabM:MzTabM]{RmzTabM::MzTabM} object.
 \item \code{smfCols()} returns a named \code{character} vector.
 \item \code{smf()} returns a \code{data.frame}.
 }
 }
 \description{
 The \code{MzTabM()} method for the \link[xcms:XcmsExperiment]{xcms::XcmsExperiment} class compiles a
-\link[RmzTabM:MzTabM]{MzTabM} data object from the content and data of the \code{XcmsExperiment}
-object passed through the function's first parameter (\code{mtd}). The function
-extracts relevant information from the \code{XcmsExperiment}'s
-\code{featureDefinitions()} and \code{sampleData()}. The \code{XcmsExperiment}'s
-\code{featureDefinitions()} is expected to contain necessary information to
-characterize the individual features. The \code{sampleData()} should
-provide experiment and sample information for the mzTab-M metadata section.
-\code{MzTabM()} uses the \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} and \code{smf()} method (described
-below) to compile the mzTab-M's MTD and SMF sections, respectively.
+\link[RmzTabM:MzTabM]{RmzTabM::MzTabM} data object from the content and data of the
+\code{XcmsExperiment} object passed through the function's first parameter
+(\code{mtd}). The function extracts relevant information from the
+\code{XcmsExperiment}'s \code{featureDefinitions()} and \code{sampleData()}. The
+\code{XcmsExperiment}'s \code{featureDefinitions()} is expected to contain necessary
+information to characterize the individual features. The \code{sampleData()}
+should provide experiment and sample information for the mzTab-M metadata
+section. \code{MzTabM()} uses the \code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} and \code{smf()}
+method (described below) to compile the mzTab-M's MTD and SMF sections,
+respectively.
 \itemize{
 \item \strong{MTD} section: information is extracted from the \code{XcmsExperiment}'s
 \code{sampleData()}. If not already present, relevant and required information
-should be added to the \code{sampleData()}. The \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} function
-is used to extract and compile the MTD section.
+should be added to the \code{sampleData()}. The \code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}}
+function is used to extract and compile the MTD section.
 \item \strong{SMF} section: the small molecule feature section is compiled from the
 \code{XcmsExperiment}'s \code{featureDefinitions()} (for feature characteristics) and
 \code{featureValues()} (abundance matrix). The \code{smfCols.} parameter of the
@@ -143,30 +144,34 @@ the relevant information.
 \section{Generate mzTab-M content from a \code{XcmsExperiment}}{
 
 \itemize{
-\item \code{MzTabM()}: function to compile a \link[RmzTabM:MzTabM]{MzTabM} object from the information
-available in the \code{XcmsExperiment}. The resulting \code{MzTabM} object
-should be completed by adding additional metadata through e.g.
-\code{\link[RmzTabM:setMtdInstrument]{setMtdInstrument()}}, \code{\link[RmzTabM:setMtdDatabase]{setMtdDatabase()}}, \code{\link[RmzTabM:setMtdCv]{setMtdCv()}}, \code{\link[RmzTabM:setMtdContact]{setMtdContact()}},
-\code{\link[RmzTabM:setMtdProtocol]{setMtdProtocol()}} or \code{\link[RmzTabM:setMtdField]{setMtdField()}}. See \code{\link[RmzTabM:mtdFromSampleData]{mtdFromSampleData()}} for
-details and parameters to compile the MTD section. See \code{smf()} below for
-information and parameters to compile the SMF section. Note that the SMF
-section is only created if \code{smfCols.} is defined and not empty.
-See \link[RmzTabM:MTD-export]{MTD-export} for more details on the mzTab-M metadata and \link[RmzTabM:SMF-export]{SMF-export}
-for fields/columns to characterize features in an SMF section.
+\item \code{MzTabM()}: function to compile a \link[RmzTabM:MzTabM]{RmzTabM::MzTabM} object from the
+information available in the \code{XcmsExperiment}. The resulting \code{MzTabM}
+object should be completed by adding additional metadata through e.g.
+\code{\link[RmzTabM:setMtdInstrument]{RmzTabM::setMtdInstrument()}}, \code{\link[RmzTabM:setMtdDatabase]{RmzTabM::setMtdDatabase()}},
+\code{\link[RmzTabM:setMtdCv]{RmzTabM::setMtdCv()}}, \code{\link[RmzTabM:setMtdContact]{RmzTabM::setMtdContact()}},
+\code{\link[RmzTabM:setMtdProtocol]{RmzTabM::setMtdProtocol()}} or \code{\link[RmzTabM:setMtdField]{RmzTabM::setMtdField()}}. See
+\code{\link[RmzTabM:mtdFromSampleData]{RmzTabM::mtdFromSampleData()}} for details and parameters to compile the
+MTD section. See \code{smf()} below for information and parameters to compile
+the SMF section. Note that the SMF section is only created if \code{smfCols.}
+is defined and not empty. See \link[RmzTabM:MTD-export]{RmzTabM::MTD-export} for more details on
+the mzTab-M metadata and \link[RmzTabM:SMF-export]{RmzTabM::SMF-export} for fields/columns to
+characterize features in an SMF section.
 \item \code{smf()}: generate a SMF matrix from \code{XcmsExperiment}'s \emph{featureValues}
 which contains the feature abundances. Parameter \code{smfCols.} defines the
 mapping between SMF field names and column names in the \code{XcmsExperiment}'s
 \code{featureDefinitions()}. The \code{smfCols()} function can be used to assist
 compiling this mapping. SMF field \emph{exp_mass_to_charge} is mandatory. See
-also \link[RmzTabM:SMF-export]{SMF-export} for details and description of the individual fields.
+also \link[RmzTabM:SMF-export]{RmzTabM::SMF-export} for details and description of the individual
+fields.
 \item \code{smfCols()}: allows to define which columns of the \code{XcmsExperiment}'s
 \code{featureDefinitions()} should be used as columns characterizing the
 features in the mzTab-M SMF section. Each argument of the function (such as
 \code{exp_mass_to_charge}) represents one of the mzTab-M SMF fields (columns).
 Using e.g. \code{exp_mass_to_charge = "mzmed"} would use the \code{"mzmed"} column
 of the \code{featureDefinitions()} as \code{exp_mass_to_charge} field/column of the
-mzTab-M SMF section. See \link[RmzTabM:SMF-export]{SMF-export} for details on the individual SMF
-fields. Same function of \link[RmzTabM:SummarizedExperiment-mzTab-M]{SummarizedExperiment-mzTab-M}.
+mzTab-M SMF section. See \link[RmzTabM:SMF-export]{RmzTabM::SMF-export} for details on the
+individual SMF fields. Same function of
+\link[RmzTabM:SummarizedExperiment-mzTab-M]{RmzTabM::SummarizedExperiment-mzTab-M}.
 }
 }
 
