@@ -316,9 +316,9 @@ setMethod("readMsObject", signature(object = "XcmsExperiment",
 setMethod("saveMsObject", signature(object = "XcmsExperiment",
                                     param = "MzTabMParam"),
           function(object, param, id, ...) {
-              fl <- file.path(param@path, "mztabm_stash.mztab")
               ## Generate MzTabM object
               mzt <- MzTabM(object, id = id, ...)
+              fl <- file.path(param@path, paste0(id, ".mztab"))
               writeMzTabM(mzt, fl, validate = FALSE)
           })
 

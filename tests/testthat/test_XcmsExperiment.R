@@ -144,7 +144,7 @@ test_that("saveMsObject,XcmsExperiment,MzTabMParam work", {
     expect_no_error(saveMsObject(xmseg_filt, MzTabMParam(d), id = id,
                             sampleCols. = sampleCols., msRunCols. = msRunCols.,
                             assayCols. = assayCols.))
-    expect_true("mztabm_stash.mztab" %in% dir(d))
+    expect_true(paste0(id, ".mztab") %in% dir(d))
 
     ## No features, only MTD
     ref <- dropFeatureDefinitions(xmseg_filt)
