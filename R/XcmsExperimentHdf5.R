@@ -137,3 +137,20 @@ setMethod("readMsObject", signature(object = "XcmsExperimentHdf5",
           function(object, param, ...) {
               readAlabasterXcmsExperimentHdf5(param@path, ...)
           })
+
+################################################################################
+##    MzTabMParam
+################################################################################
+
+#' @rdname XcmsExperimentStash
+#'
+#' @importFrom RmzTabM writeMzTabM
+setMethod("saveMsObject", signature(object = "XcmsExperimentHdf5",
+                                    param = "MzTabMParam"),
+          function(object, param, ...) {
+              fl <- file.path(param@path, "mztabm_stash.mztab")
+              ## Generate MzTabM object
+              mzt <- MzTabM(object, ...)
+              writeMzTabM(mzt, fl, validate = FALSE)
+          })
+

@@ -112,6 +112,24 @@
 #' - *xcms_experiment_process_history.json* file: the object's
 #'   `processHistory()` serialized in JSON format.
 #'
+#' @section mzTab-M file format, `MzTabMParam`:
+#'
+#' `saveMsObject()` with `MzTabMParam` allows to save *xcms* result objects
+#' to a mzTab-M file-based stash. The default exported columns are defined in
+#' [XcmsExperiment-mzTab-M], follow the documentation to add additional
+#' information to the mzTab-M file via `...` parameters. The file grouped by
+#' preprocessing result are:
+#'
+#' For `XcmsExperiment` objects:
+#'
+#' - The object is converted to `MzTabM` object and saved as
+#'   *mztabm_stash.mztab*.
+#'
+#' For `XcmsExperimentHdf5` objects:
+#'
+#' - The object is converted to `MzTabM` object and saved as
+#'   *mztabm_stash.mztab*.
+#'
 #' @note
 #'
 #' Overwriting an existing *XcmsExperimentStash* is not allowed.
@@ -119,15 +137,21 @@
 #' @param object An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 #'
 #' @param param The parameter object to select and configure the stash format.
-#'     Either [MsStash::AlabasterParam] or [MsStash::PlainTextParam].
+#'     One of [MsStash::AlabasterParam], [MsStash::PlainTextParam] or
+#'     [MsStash::MzTabMParam].
 #'
-#' @param path For `saveObject()`:
+#' @param path For `saveObject()`: `character(1)` with the path where the
+#'     object should be stored in.
+#'
+#' @param id For `saveMsObject()` with [MsStash::MzTabMParam]: file *id* of the
+#'     MzTab-M file.
 #'
 #' @param x An `XcmsExperiment` or `XcmsExperimentHdf5` object.
 #'
 #' @param ... For `saveMsObject()`: optional arguments passed down to the
 #'     `saveMsObject()` function to stash the `Spectra` object (if present),
-#'     such as `consolidate`. For `readMsObject()`: optional arguments for the
+#'     such as `consolidate`. For `saveMsObject()` of `MzTabMParam` see the
+#'     mzTab-M file format section.
 #'     `readMsObject()` call to restore the `Spectra` object (such as
 #'     `spectraPath`). See [SpectraStash::SpectraStash] for more information.
 #'
@@ -281,3 +305,21 @@ setMethod("readMsObject", signature(object = "XcmsExperiment",
           function(object, param, ...) {
               readAlabasterXcmsExperiment(param@path, ...)
           })
+
+################################################################################
+##    MzTabMParam
+################################################################################
+
+#' @rdname XcmsExperimentStash
+#'
+#' @importFrom RmzTabM writeMzTabM
+setMethod("saveMsObject", signature(object = "XcmsExperiment",
+                                    param = "MzTabMParam"),
+          function(object, param, id, ...) {
+              ## Generate MzTabM object
+              mzt <- MzTabM(object, id = id, ...)
+              fl <- file.path(param@path, paste0(id, ".mztab"))
+              writeMzTabM(mzt, fl, validate = FALSE)
+          })
+
+

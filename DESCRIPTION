@@ -32,6 +32,7 @@ Imports:
     jsonlite,
     alabaster.base,
     methods,
+    RmzTabM,
     MsExperiment,
     utils
 Suggests:

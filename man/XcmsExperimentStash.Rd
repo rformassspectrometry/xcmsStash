@@ -7,11 +7,13 @@
 \alias{saveObject,XcmsExperiment-method}
 \alias{saveMsObject,XcmsExperiment,AlabasterParam-method}
 \alias{readMsObject,XcmsExperiment,AlabasterParam-method}
+\alias{saveMsObject,XcmsExperiment,MzTabMParam-method}
 \alias{saveMsObject,XcmsExperimentHdf5,PlainTextParam-method}
 \alias{readMsObject,XcmsExperimentHdf5,PlainTextParam-method}
 \alias{saveObject,XcmsExperimentHdf5-method}
 \alias{saveMsObject,XcmsExperimentHdf5,AlabasterParam-method}
 \alias{readMsObject,XcmsExperimentHdf5,AlabasterParam-method}
+\alias{saveMsObject,XcmsExperimentHdf5,MzTabMParam-method}
 \title{\code{XcmsExperiment} Stash}
 \usage{
 \S4method{saveMsObject}{XcmsExperiment,PlainTextParam}(object, param, ...)
@@ -24,6 +26,8 @@
 
 \S4method{readMsObject}{XcmsExperiment,AlabasterParam}(object, param, ...)
 
+\S4method{saveMsObject}{XcmsExperiment,MzTabMParam}(object, param, id, ...)
+
 \S4method{saveMsObject}{XcmsExperimentHdf5,PlainTextParam}(object, param, ...)
 
 \S4method{readMsObject}{XcmsExperimentHdf5,PlainTextParam}(object, param, ...)
@@ -33,22 +37,30 @@
 \S4method{saveMsObject}{XcmsExperimentHdf5,AlabasterParam}(object, param, ...)
 
 \S4method{readMsObject}{XcmsExperimentHdf5,AlabasterParam}(object, param, ...)
+
+\S4method{saveMsObject}{XcmsExperimentHdf5,MzTabMParam}(object, param, ...)
 }
 \arguments{
 \item{object}{An \code{XcmsExperiment} or \code{XcmsExperimentHdf5} object.}
 
 \item{param}{The parameter object to select and configure the stash format.
-Either \link[MsStash:AlabasterParam]{MsStash::AlabasterParam} or \link[MsStash:PlainTextParam]{MsStash::PlainTextParam}.}
+One of \link[MsStash:AlabasterParam]{MsStash::AlabasterParam}, \link[MsStash:PlainTextParam]{MsStash::PlainTextParam} or
+\link[MsStash:MzTabMParam]{MsStash::MzTabMParam}.}
 
 \item{...}{For \code{saveMsObject()}: optional arguments passed down to the
 \code{saveMsObject()} function to stash the \code{Spectra} object (if present),
-such as \code{consolidate}. For \code{readMsObject()}: optional arguments for the
+such as \code{consolidate}. For \code{saveMsObject()} of \code{MzTabMParam} see the
+mzTab-M file format section.
 \code{readMsObject()} call to restore the \code{Spectra} object (such as
 \code{spectraPath}). See \link[SpectraStash:SpectraStash]{SpectraStash::SpectraStash} for more information.}
 
 \item{x}{An \code{XcmsExperiment} or \code{XcmsExperimentHdf5} object.}
 
-\item{path}{For \code{saveObject()}:}
+\item{path}{For \code{saveObject()}: \code{character(1)} with the path where the
+object should be stored in.}
+
+\item{id}{For \code{saveMsObject()} with \link[MsStash:MzTabMParam]{MsStash::MzTabMParam}: file \emph{id} of the
+MzTab-M file.}
 }
 \value{
 \itemize{
@@ -174,6 +186,28 @@ which gap-filling was performed (one per line).
 which features were defined (one per line).
 \item \emph{xcms_experiment_process_history.json} file: the object's
 \code{processHistory()} serialized in JSON format.
+}
+}
+
+\section{mzTab-M file format, \code{MzTabMParam}}{
+
+
+\code{saveMsObject()} with \code{MzTabMParam} allows to save \emph{xcms} result objects
+to a mzTab-M file-based stash. The default exported columns are defined in
+\link{XcmsExperiment-mzTab-M}, follow the documentation to add additional
+information to the mzTab-M file via \code{...} parameters. The file grouped by
+preprocessing result are:
+
+For \code{XcmsExperiment} objects:
+\itemize{
+\item The object is converted to \code{MzTabM} object and saved as
+\emph{mztabm_stash.mztab}.
+}
+
+For \code{XcmsExperimentHdf5} objects:
+\itemize{
+\item The object is converted to \code{MzTabM} object and saved as
+\emph{mztabm_stash.mztab}.
 }
 }
 
