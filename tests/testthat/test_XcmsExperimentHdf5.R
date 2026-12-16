@@ -122,3 +122,30 @@ test_that("alabaster format for XcmsExperimentHdf5 works", {
     expect_equal(length(processHistory(res)), length(processHistory(b)))
     unlink(d, recursive = TRUE)
 })
+
+test_that("saveMsObject,XcmsExperimentHdf5,MzTabMParam work", {
+    a <- toXcmsExperimentHdf5(xmseg_filt)
+
+    d <- file.path(tempdir(), "xmse_hdf5_mztab_stash")
+    id = "xcms_export"
+    sampleCols. = sampleCols(sample = "sample_name", cell_type = "sample_type")
+    msRunCols. = msRunCols(location = "spectraOrigin")
+    assayCols. = assayCols(assay = "spectraOrigin")
+    smfCols. = smfCols(exp_mass_to_charge = "mzmed",
+                        retention_time_in_seconds = "rtmed")
+    expect_no_error(
+        saveMsObject(a, MzTabMParam(d), id = id,
+                     sampleCols. = sampleCols., msRunCols. = msRunCols.,
+                     assayCols. = assayCols.))
+    expect_true(paste0(id, ".mztab") %in% dir(d))
+    unlink(d, recursive = TRUE)
+
+    ## No features, only MTD
+    sref <- dropFeatureDefinitions(a)
+    expect_no_error(
+        saveMsObject(sref, MzTabMParam(d), id = id,
+                     sampleCols. = sampleCols., msRunCols. = msRunCols.,
+                     assayCols. = assayCols.))
+    expect_true(paste0(id, ".mztab") %in% dir(d))
+    unlink(d, recursive = TRUE)
+})

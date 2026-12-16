@@ -158,5 +158,5 @@ test_that("saveMsObject,XcmsExperiment,MzTabMParam work", {
     # expect_true(all(c("KO", "WT") %in% dir(d)))
     # res <- readMsObject(XcmsExperiment(), MzTabMParam(d))
     # expect_equal(mz(spectra(res)), mz(spectra(xmseg_filt)))
-    # unlink(d, recursive = TRUE)
+    unlink(d, recursive = TRUE)
 })
