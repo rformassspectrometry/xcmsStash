@@ -24,7 +24,7 @@ Description: The serialization mechanism of R allows to save and load R data
 	     JSON-based formats defined by the Bioconductor *alabaster* package.
 Depends:
     R (>= 4.6.0),
-    MsStash
+    MsStash (>= 1.1.1)
 Imports:
     xcms (>= 4.11.3),
     MsExperimentStash,
@@ -45,7 +45,8 @@ Suggests:
     callr,
     faahKO,
     fs,
-    knitr
+    knitr,
+    pkgload
 License: GPL-3
 Encoding: UTF-8
 VignetteBuilder: knitr
