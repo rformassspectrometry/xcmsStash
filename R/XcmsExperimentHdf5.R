@@ -147,10 +147,9 @@ setMethod("readMsObject", signature(object = "XcmsExperimentHdf5",
 #' @importFrom RmzTabM writeMzTabM
 setMethod("saveMsObject", signature(object = "XcmsExperimentHdf5",
                                     param = "MzTabMParam"),
-          function(object, param, ...) {
-              fl <- file.path(param@path, "mztabm_stash.mztab")
+          function(object, param, id, ...) {
               ## Generate MzTabM object
-              mzt <- MzTabM(object, ...)
+              mzt <- MzTabM(object, id = id, ...)
+              fl <- file.path(param@path, paste0(id, ".mztab"))
               writeMzTabM(mzt, fl, validate = FALSE)
           })
-
